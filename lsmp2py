@@ -1,0 +1,35 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+year = np.array([2019, 2020, 2021, 2022, 2023])
+sales = np.array([10, 12, 15, 14, 19])
+
+x = np.array([-2, -1, 0, 1, 2])
+
+n = len(x)
+
+a = sum(sales) / n
+b = sum(x * sales) / sum(x**2)
+
+print("Intercept (a):", a)
+print("Slope (b):", b)
+
+trend = a + b * x
+
+future_x = 3
+forecast = a + b * future_x
+
+print("Trend Equation: Y =", a, "+", b, "X")
+print("Forecast Sales for 2024:", forecast)
+
+plt.scatter(year, sales, label="Actual Sales")
+plt.plot(year, trend, color="red", label="Trend Line")
+
+plt.scatter(2024, forecast, color="green", label="2024 Forecast")
+
+plt.xlabel("Year")
+plt.ylabel("Sales")
+plt.title("Sales Trend using Linear Regression")
+plt.legend()
+plt.show()

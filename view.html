@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #fff4df;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-image:
+        radial-gradient(#e8cfa7 1.5px, transparent 1.5px);
+    background-size: 25px 25px;
+}
+
+.game {
+    background: #fffdf7;
+    border: 4px solid #333;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 8px 8px 0 #333;
+}
+
+h1 {
+    font-size: 35px;
+    color: #ff6b4a;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.doodle {
+    font-size: 30px;
+    margin: 10px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    background: #e5f5ff;
+    border: 3px dashed #333;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.score {
+    font-size: 30px;
+    font-weight: bold;
+    color: #ff6b4a;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+h2 {
+    margin: 20px 0;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.choice {
+    width: 120px;
+    height: 120px;
+    border: 3px solid #333;
+    border-radius: 20px;
+    background: #ffe2a8;
+    cursor: pointer;
+    font-size: 50px;
+    transition: 0.2s;
+    box-shadow: 4px 4px 0 #333;
+}
+
+.choice:hover {
+    transform: translateY(-7px) rotate(-3deg);
+    background: #ffc8b8;
+}
+
+.choice:active {
+    transform: scale(0.93);
+}
+
+.result {
+    margin-top: 30px;
+    padding: 20px;
+    background: #e5f5ff;
+    border: 3px dashed #333;
+    border-radius: 20px;
+}
+
+.result-text {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.moves {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.play-again {
+    margin-top: 22px;
+    padding: 12px 25px;
+    background: #ff8066;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: 3px solid #333;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #333;
+}
+
+.play-again:hover {
+    background: #ff593c;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #888;
+}
+
+@media(max-width: 450px) {
+    .game {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .choice {
+        width: 85px;
+        height: 85px;
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <div class="doodle">✦ ☁️ ✿ ⭐</div>
+
+    <h1>Rock Paper Scissors!</h1>
+
+    <p class="subtitle">A little game, a lot of fun!</p>
+
+    <div class="scoreboard">
+
+        <div>
+            <div class="label">YOU</div>
+            <div class="score" id="userScore">0</div>
+        </div>
+
+        <div>
+            <div class="label">COMPUTER</div>
+            <div class="score" id="computerScore">0</div>
+        </div>
+
+    </div>
+
+    <h2>Choose Your Move 👇</h2>
+
+    <div class="choices">
+
+        <button class="choice" onclick="play('rock')">
+            ✊
+        </button>
+
+        <button class="choice" onclick="play('paper')">
+            ✋
+        </button>
+
+        <button class="choice" onclick="play('scissors')">
+            ✌️
+        </button>
+
+    </div>
+
+    <div class="result">
+
+        <div class="result-text" id="result">
+            Let's Play! 🎮
+        </div>
+
+        <div class="moves" id="moves">
+            Choose your move to start.
+        </div>
+
+        <div id="message">
+            Good luck! 🍀
+        </div>
+
+    </div>
+
+    <button class="play-again" onclick="resetGame()">
+        ↻ Reset Game
+    </button>
+
+    <div class="footer">
+        Made with ❤️ and a little bit of doodle magic!
+    </div>
+
+</div>
+
+<script>
+
+let userScore = 0;
+let computerScore = 0;
+
+const choices = ["rock", "paper", "scissors"];
+
+const emojis = {
+    rock: "✊",
+    paper: "✋",
+    scissors: "✌️"
+};
+
+function play(userChoice) {
+
+    const computerChoice =
+        choices[Math.floor(Math.random() * choices.length)];
+
+    let result;
+
+    if (userChoice === computerChoice) {
+
+        result = "It's a Tie! 🤝";
+
+    } else if (
+        (userChoice === "rock" && computerChoice === "scissors") ||
+        (userChoice === "paper" && computerChoice === "rock") ||
+        (userChoice === "scissors" && computerChoice === "paper")
+    ) {
+
+        result = "You Win! 🎉";
+        userScore++;
+
+    } else {
+
+        result = "Computer Wins! 🤖";
+        computerScore++;
+
+    }
+
+    document.getElementById("userScore").innerText = userScore;
+
+    document.getElementById("computerScore").innerText = computerScore;
+
+    document.getElementById("result").innerText = result;
+
+    document.getElementById("moves").innerText =
+        "You: " + emojis[userChoice] + "  VS  Computer: " +
+        emojis[computerChoice];
+
+    document.getElementById("message").innerText =
+        result.includes("Win!") && !result.includes("Computer")
+        ? "Awesome! You did it! ⭐"
+        : result.includes("Tie")
+        ? "Great minds think alike! 😊"
+        : "Don't give up! Try again! 💪";
+}
+
+function resetGame() {
+
+    userScore = 0;
+    computerScore = 0;
+
+    document.getElementById("userScore").innerText = 0;
+    document.getElementById("computerScore").innerText = 0;
+
+    document.getElementById("result").innerText = "Let's Play! 🎮";
+
+    document.getElementById("moves").innerText =
+        "Choose your move to start.";
+
+    document.getElementById("message").innerText =
+        "Good luck! 🍀";
+}
+
+</script>
+
+</body>
+</html>
